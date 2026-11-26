@@ -7,7 +7,7 @@
 
 > **Internal Developer Portal (IDP) pessoal & Plataforma Gamificada** desenvolvida para acompanhar, praticar e evidenciar minha jornada de 12 meses rumo à atuação como **Engenheira Júnior em DevEx / Platform Engineering** (Mentoria Técnica com Thalles Costa).
 
-🔗 **Acesse a plataforma online:** `https://SEU-USUARIO.github.io/pdi-quest/` *(substitua `SEU-USUARIO` pelo seu handle do GitHub)*
+🔗 **Acesse a plataforma online:** https://lirasusejdev.github.io/pdi-quest/
 
 ---
 
