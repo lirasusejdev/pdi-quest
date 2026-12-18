@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Retrospectiva JEDAI 2026 - Lis</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #040812;
+    color: #e6f4f1;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+  .frame {
+    width: 100%;
+    max-width: 440px;
+    min-height: 680px;
+    background: radial-gradient(circle at top right, #1b1640 0%, #071226 48%, #041e27 100%);
+    border: 1px solid rgba(0, 240, 200, 0.35);
+    border-radius: 26px;
+    box-shadow: 0 0 32px rgba(0, 240, 200, 0.14);
+    padding: 18px 20px 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .frame::after {
+    content: "";
+    position: absolute;
+    left: -15%;
+    right: -15%;
+    bottom: 0;
+    height: 110px;
+    background:
+      linear-gradient(to top, rgba(0, 240, 200, 0.18), transparent 85%),
+      repeating-linear-gradient(90deg, rgba(0, 240, 200, 0.16) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(0deg, rgba(0, 240, 200, 0.16) 0 1px, transparent 1px 22px);
+    transform: perspective(180px) rotateX(55deg);
+    transform-origin: bottom;
+    pointer-events: none;
+  }
+  .progress {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 14px;
+    z-index: 2;
+  }
+  .progress span {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+  .progress span.active {
+    background: linear-gradient(90deg, #00f0c8, #a8ff3e);
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+    margin-bottom: 12px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #00f0c8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #00f0c8;
+    box-shadow: 0 0 14px rgba(0, 240, 200, 0.35);
+    background: rgba(4, 18, 28, 0.85);
+  }
+  .header-info h1 { font-size: 16px; color: #fff; }
+  .header-info p { font-size: 12px; color: #79d8ca; }
+  .slides {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    padding: 12px 0;
+  }
+  .slide {
+    display: none;
+    text-align: center;
+    width: 100%;
+    animation: fade 0.35s ease;
+  }
+  .slide.active { display: block; }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .badge {
+    display: inline-block;
+    border: 1px solid rgba(0, 240, 200, 0.55);
+    color: #00f0c8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    background: rgba(0, 240, 200, 0.06);
+  }
+  .big-num {
+    font-size: 56px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, #a8ff3e, #00f0c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.05;
+    margin: 6px 0;
+  }
+  .title-grad {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, #a8ff3e, #00f0c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 10px 0 14px;
+  }
+  .crawl {
+    color: #a8ff3e;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.65;
+    text-align: left;
+    padding: 0 10px;
+  }
+  .desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #dcebe8;
+    margin: 10px auto 16px;
+    max-width: 340px;
+  }
+  .desc strong { color: #00f0c8; }
+  .callout {
+    background: rgba(7, 20, 32, 0.85);
+    border-left: 3px solid #a8ff3e;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #d6ece8;
+    text-align: left;
+    margin-top: 12px;
+  }
+  .callout strong { color: #00f0c8; }
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+  .stat-card {
+    flex: 1;
+    border: 1px solid rgba(0, 240, 200, 0.35);
+    background: rgba(5, 25, 36, 0.78);
+    border-radius: 14px;
+    padding: 12px 8px;
+  }
+  .stat-card .val { font-size: 22px; font-weight: 800; color: #fff; }
+  .stat-card .lbl { font-size: 10px; letter-spacing: 1px; color: #79d8ca; margin-top: 4px; text-transform: uppercase; }
+  .list-item {
+    border: 1px solid rgba(0, 240, 200, 0.3);
+    background: rgba(6, 36, 42, 0.65);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+  .list-item .pts { color: #00f0c8; font-weight: 700; white-space: nowrap; margin-left: 8px; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  .bar-label { width: 135px; text-align: left; color: #cce6e1; }
+  .bar-track { flex: 1; height: 10px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-val { width: 22px; text-align: right; font-weight: 700; color: #fff; }
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+    margin-top: 12px;
+  }
+  .btn {
+    background: rgba(0, 240, 200, 0.12);
+    border: 1px solid rgba(0, 240, 200, 0.45);
+    color: #00f0c8;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: rgba(0, 240, 200, 0.28); }
+  .footer-text {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: rgba(230, 244, 241, 0.55);
+    text-align: center;
+    margin-top: 12px;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div>
+    <div class="progress" id="progress"></div>
+    <div class="header">
+      <div class="avatar">LR</div>
+      <div class="header-info">
+        <h1>Lis</h1>
+        <p>Padawan Aspirante • 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slides" id="slides">
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <div class="badge">Episódio 2026 • O Despertar dos Dados</div>
+      <div class="crawl">
+        <p style="margin-bottom:12px;">Em 2026, a galáxia TOTVS enfrentou grandes desafios de Dados e IA...</p>
+        <p style="margin-bottom:12px;"><strong>821 JEDAIs</strong> responderam ao chamado e registraram <strong>7.641 feitos</strong> nos holocrons do Conselho.</p>
+        <p style="margin-bottom:12px;">Cada missão, cada trilha e cada agenda ficaram gravadas nos holocrons da Ordem.</p>
+        <p>Agora, os arquivos revelam a jornada de <strong>Lis</strong>...</p>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <div class="badge">Programa JEDAI • Retrospectiva 2026</div>
+      <div class="title-grad">O despertar de um Padawan, Lis!</div>
+      <p style="font-size:11px; letter-spacing:1.4px; color:#79d8ca; margin-bottom:10px;">PATENTE: PADAWAN ASPIRANTE • SABRE AZUL</p>
+      <p class="desc">Toda grande jornada começa com o primeiro salto no hiperespaço (e um bom dataset). Em 2026 você avançou no seu treinamento nas artes de Dados e IA.</p>
+      <div class="callout">Desde o início de 2026, a galáxia JEDAI não parou de se expandir — e a sua jornada faz parte dessa história.</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <div class="badge">Velocidade do Hiperespaço</div>
+      <div class="big-num">30</div>
+      <p style="font-size:12px; letter-spacing:1.6px; color:#79d8ca; margin-bottom:10px;">REGISTROS APROVADOS EM 2026</p>
+      <p class="desc">Foram <strong>30</strong> registros aprovados — deixando qualquer caça inimigo comendo poeira estelar.</p>
+      <div class="callout">Isso é <strong>3,3×</strong> a média da galáxia (9 registros por JEDAI).</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+      <div class="badge">Uptime de Estação Espacial</div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="val">10/12</div><div class="lbl">Meses Ativos</div></div>
+        <div class="stat-card"><div class="val">6</div><div class="lbl">Meses Seguidos</div></div>
+        <div class="stat-card"><div class="val">julho</div><div class="lbl">Mês de Pico</div></div>
+      </div>
+      <p class="desc">Ativo em <strong>10 dos 12 meses</strong>. Uptime digno de servidor da Frota — zero downtime de Força.</p>
+      <div class="callout">Em <strong>abril</strong>, o mês mais agitado da galáxia, você estava lá na batalha.</div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+      <div class="badge">Treinamento Completo da Ordem</div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="val">4</div><div class="lbl">Trilhas & Cursos</div></div>
+        <div class="stat-card"><div class="val">16</div><div class="lbl">Agendas da Ordem</div></div>
+      </div>
+      <div class="list-item"><span>◆ NotebookLM: Ative sua Produtividade Máxima</span></div>
+      <div class="list-item"><span>◆ Gemini Notebook</span></div>
+      <div class="list-item"><span>◆ Gemini Iniciante — Fluxo Simples de Produtividade</span></div>
+      <div class="list-item"><span>◆ Ética, Compliance e Adoção da IA Generativa</span></div>
+      <p class="desc" style="margin-top:12px;">Você fez o fine-tuning completo: <strong>4 trilhas</strong> e <strong>16 agendas</strong>.</p>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+      <div class="badge">Quem Guiou Seu Treinamento</div>
+      <div class="title-grad" style="font-size:34px;">Fernando</div>
+      <p style="font-size:11px; letter-spacing:1.4px; color:#79d8ca; margin-bottom:12px;">SUA ORIENTAÇÃO NO PROGRAMA</p>
+      <p class="desc">Das <strong>9 pessoas</strong> orientadas por Fernando, ninguém somou mais pontos que você. Orgulho de quem ensina.</p>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide">
+      <div class="badge">Composição da Sua Força</div>
+      <div class="bar-row"><div class="bar-label">Agendas do Conselho</div><div class="bar-track"><div class="bar-fill" style="width:100%; background:#00f0c8;"></div></div><div class="bar-val">16</div></div>
+      <div class="bar-row"><div class="bar-label">Missões</div><div class="bar-track"><div class="bar-fill" style="width:75%; background:#a8ff3e;"></div></div><div class="bar-val">12</div></div>
+      <div class="bar-row"><div class="bar-label">Multiplicação</div><div class="bar-track"><div class="bar-fill" style="width:8%; background:#b983ff;"></div></div><div class="bar-val">1</div></div>
+      <div class="bar-row"><div class="bar-label">Missões Especiais</div><div class="bar-track"><div class="bar-fill" style="width:8%; background:#38b6ff;"></div></div><div class="bar-val">1</div></div>
+      <p class="desc" style="margin-top:18px;">Você operou em <strong>4 frentes</strong> da Ordem. Isso não é um modelo — é um <em>ensemble</em> inteiro.</p>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide">
+      <div class="badge">Sua Classe na Ordem</div>
+      <div class="title-grad">Guardião dos Holocrons</div>
+      <p class="desc">Você espalhou conhecimento de Dados e IA pela galáxia, treinando novos Padawans e multiplicando sabedoria a cada transmissão.</p>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide">
+      <div class="badge">Transmissão na Holonet</div>
+      <div class="list-item" style="justify-content:center; font-size:17px; font-weight:700; margin-bottom:14px;">Missão Multiplicador</div>
+      <div class="big-num" style="font-size:44px;">+40 pts</div>
+      <p class="desc">Você pegou o que sabia e transmitiu para a galáxia. Conhecimento compartilhado é o único dataset que cresce quando você distribui.</p>
+      <div class="callout">Só <strong>45 JEDAIs</strong> (5% da galáxia) registraram essa entrega.</div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide">
+      <div class="badge">Seu Top 3 de Missões</div>
+      <div class="list-item"><span><strong style="color:#a8ff3e; margin-right:8px;">1</strong> Missão Multiplicador</span><span class="pts">40 pts</span></div>
+      <div class="list-item"><span><strong style="color:#a8ff3e; margin-right:8px;">2</strong> Pílula de Conhecimento</span><span class="pts">35 pts</span></div>
+      <div class="list-item"><span><strong style="color:#a8ff3e; margin-right:8px;">3</strong> Beta Tester Gembox</span><span class="pts">30 pts</span></div>
+      <p class="desc" style="margin-top:16px;">Elas renderam <strong>36%</strong> dos pontos das suas atividades. O resto veio de um arsenal bem variado.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="controls">
+      <button class="btn" id="prev">← Anterior</button>
+      <span id="counter" style="font-size:12px; color:#79d8ca;">1 / 10</span>
+      <button class="btn" id="next">Próximo →</button>
+    </div>
+    <div class="footer-text">PROGRAMA JEDAI • JOINT OF EXPERTS IN DATA & AI</div>
+  </div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const bar = document.createElement('span');
+    bar.onclick = () => show(i);
+    progress.appendChild(bar);
+  });
+  const bars = progress.querySelectorAll('span');
+
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    bars.forEach((b, i) => b.classList.toggle('active', i <= current));
+    counter.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  document.getElementById('prev').onclick = () => show(current - 1);
+  document.getElementById('next').onclick = () => show(current + 1);
+  show(0);
+</script>
+</body>
+</html>
